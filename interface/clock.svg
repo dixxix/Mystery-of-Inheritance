@@ -1,0 +1,12 @@
+<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#fff5c3"/><stop offset=".35" stop-color="#d49644"/><stop offset=".5" stop-color="#82502b"/><stop offset=".8" stop-color="#ffd887"/><stop offset="1" stop-color="#9d5931"/></linearGradient>
+ <radialGradient id="face"><stop stop-color="#53314a"/><stop offset=".7" stop-color="#24192c"/><stop offset="1" stop-color="#110e1c"/></radialGradient>
+</defs>
+<g stroke="url(#gold)" fill="url(#face)">
+ <circle cx="180" cy="180" r="169" stroke-width="14"/><circle cx="180" cy="180" r="157" stroke-width="3"/><circle cx="180" cy="180" r="149" stroke-width="7" stroke-dasharray="1.5 14.1"/><circle cx="180" cy="180" r="102" stroke-width="2"/>
+</g>
+<g fill="#ffdc97" text-anchor="middle" font-family="Georgia,serif" font-size="26">
+<text x="180" y="65">XII</text><text x="242" y="82">I</text><text x="286" y="128">II</text><text x="303" y="189">III</text><text x="287" y="250">IV</text><text x="242" y="296">V</text><text x="180" y="312">VI</text><text x="118" y="296">VII</text><text x="74" y="250">VIII</text><text x="57" y="189">IX</text><text x="74" y="128">X</text><text x="118" y="82">XI</text>
+</g>
+<g fill="url(#gold)" stroke="#ffdf91"><path d="M180 72l6 23-4 69 5 31-7 11-7-11 5-31-4-69z"/><path d="M180 103l12 24-9 13v36h-6v-36l-9-13z"/><circle cx="180" cy="180" r="10"/><path d="M185 211a25 25 0 1 0 20 35 23 23 0 0 1-20-35z"/><path d="M202 211l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g></svg>

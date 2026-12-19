@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+ <defs>
+  <linearGradient id="wax" x2=".28" y2="1">
+   <stop stop-color="#fc9577"/><stop offset=".14" stop-color="#ab273c"/><stop offset=".46" stop-color="#710e26"/><stop offset=".72" stop-color="#a1263c"/><stop offset="1" stop-color="#540e1f"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" x2=".7" y2="1">
+   <stop stop-color="#fff3ac"/><stop offset=".42" stop-color="#db8e37"/><stop offset=".7" stop-color="#ffda7e"/><stop offset="1" stop-color="#b75728"/>
+  </linearGradient>
+  <radialGradient id="red" cx=".35" cy=".2" r=".83">
+   <stop stop-color="#b03647"/><stop offset=".84" stop-color="#721024"/><stop offset="1" stop-color="#410b1c"/>
+  </radialGradient>
+  <path id="blob" d="M56 11Q70 0 87 8C103 14 112 4 124 22C132 36 151 36 151 62Q148 77 154 87C158 105 145 109 139 121C127 143 122 137 105 146Q93 156 78 151C57 147 51 157 36 143Q28 138 26 128C22 118 6 115 8 95C10 79-2 68 10 54C19 42 13 33 31 25Q46 20 56 11Z"/>
+  <path id="key" d="M80 55C62 66 66 35 80 46C94 35 98 66 80 55C94 57 88 72 80 66C72 72 66 57 80 55M80 67V116M74 73H86M80 110H94V103H89M80 96H94V100"/>
+ </defs>
+ <use href="#blob" fill="#400a1c" transform="translate(0 3)"/>
+ <use href="#blob" fill="url(#wax)" stroke="#510d1e" stroke-width="2.5"/>
+ <circle cx="80" cy="79" r="60" fill="url(#wax)" stroke="#4d0d21" stroke-width="3"/>
+ <circle cx="80" cy="79" r="54" stroke="#dc5b51" stroke-width="4" fill="url(#red)"/>
+ <circle cx="80" cy="79" r="49" stroke="#eda35c" stroke-width="1.5" stroke-dasharray="2 3" fill="none"/>
+ <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(23 80 80)">
+  <use href="#key" stroke="#470719" transform="translate(1 2)"/>
+  <use href="#key" stroke="url(#metal)"/>
+ </g>
+ <path fill="url(#metal)" d="M51 53Q51 69 63 69Q51 69 51 82Q51 69 39 69Q51 69 51 53M107 74Q107 89 119 89Q107 89 107 103Q107 89 95 89Q107 89 107 74"/>
+ <path d="M19 54Q19 37 34 31M51 21Q69 4 85 13M37 39Q50 22 75 21M121 135Q134 130 137 117" stroke="#ffb28e" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
+</svg>

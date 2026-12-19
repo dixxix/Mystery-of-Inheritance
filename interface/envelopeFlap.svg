@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="paper" x2=".15" y2="1"><stop stop-color="#e0aa66"/><stop offset=".07" stop-color="#ffe4a9"/><stop offset=".42" stop-color="#f3cf92"/><stop offset=".76" stop-color="#eabe7b"/><stop offset="1" stop-color="#c38547"/></linearGradient>
+  <linearGradient id="foil"><stop stop-color="#a06025"/><stop offset=".18" stop-color="#d39639"/><stop offset=".44" stop-color="#996128"/><stop offset=".7" stop-color="#c58f34"/><stop offset="1" stop-color="#8f5221"/></linearGradient>
+  <g id="scroll" fill="none" stroke="url(#foil)" stroke-width="2.5">
+   <path d="M80 28C116 35 113 68 148 66C183 61 157 26 144 43C137 54 151 58 154 50M116 44Q168 87 206 36Q201 60 167 72Q190 75 225 54C253 35 265 41 276 47M122 44Q149 24 171 38Q151 30 122 44"/>
+   <path d="M175 89C227 120 222 74 203 89Q199 98 209 96M219 89C259 89 281 77 312 46Q291 90 233 94Q209 94 208 112M237 96Q292 92 268 121Q281 96 237 96"/>
+  </g>
+ </defs>
+ <path d="M2 2H798L419 279Q400 293 381 279Z" fill="url(#paper)" stroke="#6b3924" stroke-width="3"/>
+ <path d="M6 5H794L420 274Q400 289 380 274Z" stroke="#ffedb9" stroke-width="3" fill="none"/>
+ <path d="M56 19H744L400 263Z" fill="none" stroke="url(#foil)" stroke-width="2"/>
+ <use href="#scroll"/><use href="#scroll" transform="translate(800 0) scale(-1 1)"/>
+ <path d="M400 48Q402 78 425 79Q403 82 400 111Q397 82 375 79Q397 78 400 48M426 43L431 54L441 57L431 60L426 71L422 60L411 57L422 54Z" fill="url(#foil)"/>
+</svg>

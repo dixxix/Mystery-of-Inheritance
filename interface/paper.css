@@ -1,0 +1,82 @@
+@font-face {
+  font-family:Marck;
+  src:url(MarckScript.ttf) format("truetype");
+  font-display:swap;
+}
+#readingDesk {
+  --u:min(1vh,.88vw);
+  position:fixed;inset:0;z-index:15;overflow:hidden;isolation:isolate;
+  display:grid;place-items:center;outline:none;
+  background:#29120f url(../assets/film-desk.png) 50% 50%/cover no-repeat;
+  animation:deskIn .28s ease-out;text-shadow:none;
+}
+#readingDesk[hidden]{display:none}
+@keyframes deskIn {from {opacity:0}}
+.deskLight {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 45%,transparent 33%,#18041935 85%,#0f04165e)}
+.deskLight:before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 8% 13%,#ffb32a5c,transparent 30%);mix-blend-mode:screen;animation:paperGlow 3s ease-in-out infinite alternate}
+@keyframes paperGlow {0%,70%{opacity:.42}40%{opacity:.78}100%{opacity:.67}}
+#letterStage {position:relative;width:77em;height:96em;font-size:var(--u);transform:rotate(-1.25deg);perspective:180em}
+.mailBack,.mailLid,.mailPocket,.mailStamp {position:absolute;display:none;background-position:center;background-repeat:no-repeat;background-size:100% 100%}
+.unsealing #letterStage {animation:liftMail 2.45s ease both}
+.unsealing .mailBack,.unsealing .mailLid,.unsealing .mailPocket,.unsealing .mailStamp {display:block}
+.mailBack,.mailPocket,.mailLid {left:-4%;width:108%;height:52%;top:24%;animation:slideMail 2.45s ease-in-out both}
+.mailBack {z-index:0;background:linear-gradient(180deg,#9c5e33,#d29458 10%,#734223 74%);border:1px solid #6a3818;box-shadow:0 1.6em 3em #180519bd}
+.mailPocket {z-index:4;background-image:url(envelopeFace.svg)}
+.mailLid {z-index:5;height:33%;transform-origin:top;background-image:url(envelopeFlap.svg);filter:drop-shadow(0 .55em .28em #451d117a);animation:openLid 2.45s ease-in-out both}
+.mailStamp {z-index:6;left:40%;top:43%;width:20%;aspect-ratio:1;background-image:url(signAndSeal.svg);filter:drop-shadow(.18em .38em .22em #390a1180);animation:loosenWax 2.45s ease-in-out both}
+@keyframes liftMail {0%{transform:translateY(8%) scale(.78) rotate(-8deg)}22%{transform:scale(.94) rotate(2deg)}65%{transform:rotate(0)}100%{transform:rotate(-1.25deg)}}
+@keyframes slideMail {0%,26%{transform:translateY(0)}43%,47%{transform:translateY(21%)}75%,100%{transform:translateY(223%)}}
+@keyframes loosenWax {0%,16%{transform:none;opacity:1}26%{transform:translateY(-13%) scale(1.13) rotate(14deg);opacity:1}38%,100%{transform:translate(240%,70%) rotate(54deg) scale(.8);opacity:0}}
+@keyframes openLid {
+  0%,26%{transform:none}
+  34%{transform:translateY(16%) rotateX(90deg);z-index:5}
+  35%{z-index:1}
+  43%,47%{transform:translateY(33%) rotateX(179deg);z-index:1}
+  75%,100%{transform:translateY(351%) rotateX(179deg);z-index:1}
+}
+#stationery {position:absolute;inset:0;z-index:2;filter:drop-shadow(.5em 1.2em 1.65em #1d0912b0)}
+.paperBase,.paperHinge,.paperOuter,.paperInner {position:absolute;left:0;width:100%;height:50%;background:url(../assets/film-paper.png) center top / 100% 200% no-repeat}
+.paperBase {top:0}
+.paperHinge {top:50%;background:none;transform-origin:top;transform-style:preserve-3d}
+.paperInner,.paperOuter {inset:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.paperInner {background-position:center bottom}
+.paperOuter {transform:rotateX(180deg);filter:brightness(.91)}
+#stationery:before {content:"";position:absolute;inset:0;background:url(../assets/film-paper.png) center/100% 100% no-repeat}
+#readingDesk:not(.unsealing) :is(.paperBase,.paperHinge) {display:none}
+.unsealing #stationery:before {display:none}
+.unsealing #stationery {animation:extractPage 2.45s ease-in-out both}
+.unsealing .paperHinge {animation:unfoldPage 2.45s cubic-bezier(.42,0,.32,1) both}
+@keyframes extractPage {0%,26%{transform:translateY(25%)}43%{transform:translateY(36%)}65%{transform:translateY(4%)}78%,100%{transform:none}}
+@keyframes unfoldPage {0%,64%{transform:perspective(135em) rotateX(180deg)}100%{transform:perspective(135em) rotateX(0)}}
+#handwriting {position:absolute;inset:10% 12.4% 10.5%;display:flex;flex-direction:column;justify-content:center;gap:2.1em;color:#3e211a;line-height:1.16;font-family:Marck,Georgia,serif}
+#salutation {color:#61242b;line-height:1.1;font:normal 4.55em/1.1 Marck,Georgia,serif}
+#paragraphs {font-size:3.34em;line-height:1.18}
+#paragraphs p {margin:0 0 .45em}
+#paragraphs p:last-child {margin:0}
+#handwriting .signature {display:flex;align-items:center;justify-content:space-between;margin:0 9%;color:#611b28}
+.signature img {width:9.1em;filter:drop-shadow(.18em .3em .16em #41131a5c);transform:rotate(-16deg)}
+#signedBy {font-size:5.25em;transform:rotate(-5deg);line-height:1.06}
+#signedBy:after {content:"";display:block;width:113%;height:.18em;border-top:.032em solid #7d3b34;border-radius:50%;transform:rotate(-4deg) translateX(-8%)}
+#readingDesk.printed #paragraphs {font:normal 2.93em/1.32 Georgia,"Times New Roman",serif}
+#readingDesk.printed #salutation {font-family:Cormorant,Georgia,serif;font-weight:600}
+.large #readingDesk #paragraphs {font-size:3.72em}
+.large #readingDesk.printed #paragraphs {font-size:3.35em}
+.unsealing #handwriting {animation:showInk 2.45s ease-out both}
+@keyframes showInk {0%,85%{opacity:0}100%{opacity:1}}
+#paperTools {position:absolute;bottom:5vh;right:3.9vw;display:flex;flex-direction:column;gap:.72rem;width:18.3rem;filter:drop-shadow(0 .2rem .55rem #16051bb0);text-shadow:0 1px 2px #190511}
+#paperTools button {font-size:1.27rem;color:#ffe9bb}
+#paperTools #printType {min-height:2.8rem;font-size:1.12rem;color:#f3d9b4}
+#paperTools #printType:before {background:#211427eb}
+#readingDesk.unsealing #paperTools {visibility:hidden}
+#readingDesk.unsealing {cursor:pointer}
+#actor.letter {pointer-events:auto;cursor:pointer;width:33%;left:33.5%;transition:filter .25s}
+#actor.letter:hover {filter:drop-shadow(0 0 .83rem #ecb35488)}
+#actor.openLetter {bottom:38%;height:47%;background:url(../assets/film-paper.png) center / contain no-repeat;transform:rotate(-5deg)}
+#actor.openLetter:after {position:absolute;content:"";inset:12% 9% 12%;background:url(signAndSeal.svg) center 91% / 24% auto no-repeat, repeating-linear-gradient(175deg,transparent 0 .67rem,#5d362390 .68rem .74rem,transparent .75rem .89rem) center 13%/64% 52% no-repeat}
+@media(max-aspect-ratio: 7/5) {
+  #readingDesk {--u:min(.91vh,.99vw)}
+  #letterStage {margin-bottom:9vh}
+  #paperTools {flex-direction:row;bottom:1.7vh;left:50%;transform:translateX(-50%);width:59rem;justify-content:center}
+  #paperTools button {width:26rem;min-height:4rem;font-size:1.74rem}
+  #paperTools #printType {font-size:1.55rem}
+}

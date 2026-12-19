@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 154">
+<defs>
+<linearGradient id="brass"><stop stop-color="#622910"/><stop offset=".28" stop-color="#ffc465"/><stop offset=".57" stop-color="#8b411d"/><stop offset="1" stop-color="#f69e40"/></linearGradient>
+<radialGradient id="glass"><stop stop-color="#fffdd5"/><stop offset=".5" stop-color="#ffce55"/><stop offset="1" stop-color="#c54a13"/></radialGradient>
+</defs>
+<g fill="none" stroke="url(#brass)" stroke-width="3"><circle cx="50" cy="18" r="12"/><path d="M50 33 Q13 12 5 54L1 48M50 33 Q87 12 95 54L99 48"/></g>
+<g stroke="#2a100c" stroke-width="2.7" fill="url(#brass)">
+<path d="M14 58L43 32L40 25H60L57 32L86 58L68 120L50 140L32 120Z"/>
+<path fill="url(#glass)" d="M15 57L50 51L85 57L72 114L50 123L28 114Z"/>
+<path fill="#fff9ce" stroke="none" d="M48 114Q29 107 49 81Q49 87 54 88Q61 80 54 68Q78 103 48 114Z"/>
+<path d="M8 58L38 35L50 33L62 35L92 58L86 64L50 57L14 64ZM25 113L50 119L75 113L70 125L50 132L30 125Z"/>
+<path d="M32 59L41 118L36 118L27 59ZM68 59L59 118L64 118L73 59ZM45 132L50 147L55 132Z"/>
+</g><path fill="none" stroke="#ffc658" stroke-width="2" d="M19 54L48 37L38 52M59 38L78 53M30 120L50 126L69 120"/>
+</svg>

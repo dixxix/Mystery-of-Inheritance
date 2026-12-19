@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; script-src 'self'">
+<title>Тайна старого наследства</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="inspection.css">
+</head>
+<body class="home">
+<div id="playfield" inert>
+<div id="world"></div><div id="light"></div><div id="sparks"></div>
+<header>
+  <div id="brand"><div class="lantern"></div><div class="brandText">Магазин<span>необычных вещей</span><em>Тайна старого наследства</em></div></div>
+  <div class="panel hud"><div id="lives"></div><i></i><div class="money"><span class="coin">✦</span><span id="coins"></span></div><i></i><button id="journal"><img src="../assets/scroll.png" alt="">Задания<span id="taskCount"></span></button></div>
+  <button id="settings" title="Меню игры (Esc)" aria-label="Меню игры"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 1h4l.7 3 2 .8 2.6-1.6 2.7 3-1.6 2.5.7 2 2.9.4v3.7l-3 .5-.9 1.8 1.5 2.6-3 2.6-2.5-1.6-2 .7-.5 2.6h-3.8l-.6-2.8-2-.9L4.6 22 2 19.2l1.5-2.6-.8-2L0 14v-3.7l2.8-.6.9-2-1.5-2.4L5 2.6l2.5 1.7L9.4 4z" fill-rule="evenodd"/><circle cx="12" cy="12.4" r="4.3" fill="#2b142b"/></svg></button>
+</header>
+<button id="objective" hidden aria-label="Открыть журнал заданий"></button>
+<nav class="panel side" id="map"><h2>Локации</h2><div class="rule"></div><div id="locations"></div></nav>
+<main>
+  <div id="actor"></div>
+  <div id="inspection" hidden></div>
+  <section id="dialogue" class="panel" aria-live="polite">
+    <h1 id="speaker"><span id="speakerName"></span><button id="repeatLine" hidden aria-label="Повторить реплику">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
+    </button></h1><span id="phase"></span><p id="line"></p><div class="rule"></div>
+  </section>
+  <div id="choices"></div>
+</main>
+<aside id="inventory" class="panel side">
+  <h2>Инвентарь</h2><div class="rule"></div>
+  <div id="slots"></div><div class="rule"></div>
+  <section id="detail"><h3 id="itemName"></h3><p id="itemText"></p><button class="action" id="use"></button></section>
+</aside>
+</div>
+<section id="titleScreen" aria-label="Главное меню">
+  <div id="street">
+    <div id="lights" aria-hidden="true"></div>
+    <button id="cat" title="Погладить кота" aria-label="Погладить кота"></button>
+  </div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="opening">
+    <svg class="crest" viewBox="0 0 360 73" fill="none" stroke="currentColor" aria-hidden="true">
+      <g id="vine" stroke-width="1.25">
+        <path d="M3 47Q47 47 77 43C131 34 130 63 161 56C151 63 133 63 119 51C107 41 116 31 125 35C132 38 126 46 122 42M51 46C106 27 96 62 84 54C80 50 86 47 88 51M137 41L145 45L137 49L129 45Z"/>
+        <path d="M60 45Q85 38 114 47Q94 38 60 45M146 46L160 51L151 50Z" fill="currentColor"/>
+        <circle cx="27" cy="47" r="2" fill="currentColor"/>
+      </g>
+      <use href="#vine" transform="translate(360) scale(-1 1)"/>
+      <path d="M188 9A26 26 0 1 0 206 42A23 23 0 1 1 188 9" fill="#ffda91"/>
+      <path d="M193 13Q194 27 205 28Q194 29 193 42Q192 29 181 28Q192 27 193 13M148 16L150 22L155 24L150 26L148 32L146 26L141 24L146 22ZM215 8L216 13L221 14L216 15L215 20L214 15L209 14L214 13Z" fill="#fff3c1"/>
+      <path d="M180 61L183 65L180 71L177 65Z" fill="currentColor"/>
+    </svg>
+    <h1>Магазин<span>необычных вещей</span></h1>
+    <div class="subtitle">Тайна старого наследства</div>
+    <div id="startActions">
+      <button id="begin" class="entry primary" disabled>Начать игру</button>
+      <button id="fresh" class="entry" hidden>Новая игра</button>
+      <button id="loadGame" class="entry" hidden>Загрузить сохранение</button>
+      <button id="options" class="entry">Настройки</button>
+      <button id="guide" class="entry">Как играть</button>
+      <button id="leave" class="entry">Выйти из игры</button>
+    </div>
+  </div>
+  <div id="utilities">
+    <button id="collection" title="Открытые концовки">
+      <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></svg>
+      Концовки <span id="completion">0 / 4</span>
+    </button>
+    <button id="sound" class="round" aria-label="Выключить звук">
+      <svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="waves" d="M15.5 9Q18 12 15.5 15M18.5 5.5Q24 12 18.5 18.5"/><path class="cross" d="M16 9L22 15M22 9L16 15"/></svg>
+    </button>
+    <button id="expand" class="round" title="Переключить полноэкранный режим" aria-label="Переключить полноэкранный режим">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg>
+    </button>
+  </div>
+</section>
+
+<section id="cinema" role="dialog" aria-modal="true" aria-labelledby="filmTitle" tabindex="-1" hidden>
+  <div id="filmTop">
+    <div id="filmTitle"></div>
+    <button id="filmSkip" title="Пропустить всю сцену (Esc)">Пропустить <kbd>Esc</kbd></button>
+  </div>
+  <div id="filmStage">
+    <div id="filmShots"></div>
+    <canvas id="filmFx" aria-hidden="true"></canvas>
+    <div id="filmVignette"></div>
+  </div>
+  <div id="filmBottom">
+    <div id="filmText" aria-live="polite"></div>
+    <div id="filmControls">
+      <button id="filmPrev" title="Предыдущий кадр (←)" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M17 5L9 12L17 19M6 5V19"/></svg></button>
+      <button id="filmPause" title="Пауза (пробел)" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button>
+      <div id="filmProgress" aria-hidden="true"></div>
+      <button id="filmNext" title="Следующий кадр (→)"><span>Далее</span><svg viewBox="0 0 24 24"><path d="M5 12H20M14 6L20 12L14 18"/></svg></button>
+    </div>
+  </div>
+</section>
+<dialog id="curseScreen" aria-labelledby="curseTitle" aria-describedby="curseStory">
+  <div class="curseArt" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="curseCopy">
+    <div class="curseLabel">Плохая концовка</div>
+    <h1 id="curseTitle" tabindex="-1">Вы прокляты</h1>
+    <p id="curseStory">За кристалл вы получили сто монет.<br>Вы шагнули за порог лавки и снова оказались за прилавком.</p>
+    <div id="curseActions"></div>
+    <div id="curseLinks"></div>
+  </div>
+</dialog>
+<section id="readingDesk" aria-label="Чтение письма" tabindex="-1" hidden>
+  <div class="deskLight"></div>
+  <div id="letterStage">
+    <div class="mailBack" aria-hidden="true"></div>
+    <div class="mailLid" aria-hidden="true"></div>
+    <div class="mailPocket" aria-hidden="true"></div>
+    <div class="mailStamp" aria-hidden="true"></div>
+    <article id="stationery" aria-labelledby="salutation">
+      <div class="paperBase"></div>
+      <div class="paperHinge"><div class="paperOuter"></div><div class="paperInner"></div></div>
+      <div id="handwriting">
+        <h2 id="salutation"></h2>
+        <div id="paragraphs"></div>
+        <div class="signature"><img src="signAndSeal.svg" alt=""><span id="signedBy"></span></div>
+      </div>
+    </article>
+  </div>
+  <div id="paperTools">
+    <button id="readAloud" class="action">Голос Агаты</button>
+    <button id="printType" class="action" aria-pressed="false">Печатный шрифт</button>
+    <button id="foldLetter" class="action">Отложить письмо</button>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="panel modalBody"><button id="close" aria-label="Закрыть">×</button><h2 id="modalTitle" tabindex="-1"></h2><div class="rule"></div><div id="modalContent"></div></div></dialog>
+<script src="voiceIndex.js"></script>
+<script src="voice.js"></script>
+<script src="menu.js"></script>
+<script src="cinema.js"></script>
+<script src="paper.js"></script>
+<script src="inspection.js"></script>
+<script src="game.js"></script>
+</body></html>
