@@ -4,12 +4,46 @@
 #include <wrl.h>
 #include <WebView2.h>
 
-using Microsoft::WRL::Callback;
+
 using Microsoft::WRL::ComPtr;
 namespace fs = std::filesystem;
 
 namespace
 {
+// MinGW не предоставляет WRL::Callback. WebView2 вызывает Invoke через COM.
+// Три обработчика существуют до закрытия приложения и не владеют игровыми данными.
+template <class Interface, class First, class Second>
+class WebHandler final : public Interface
+{
+    IID id{};
+    HRESULT (*function)(First, Second);
+
+  public:
+    WebHandler(const wchar_t *guid, HRESULT (*handler)(First, Second)) : function(handler)
+    {
+        IIDFromString(guid, &id);
+    }
+
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID requested, void **result) override
+    {
+        if (!result)
+            return E_POINTER;
+        *result = nullptr;
+        if (requested != IID_IUnknown && requested != id)
+            return E_NOINTERFACE;
+        *result = static_cast<Interface *>(this);
+        AddRef();
+        return S_OK;
+    }
+
+    // Статические объекты не удаляются при освобождении последней ссылки.
+    ULONG STDMETHODCALLTYPE AddRef() override { return 2; }
+    ULONG STDMETHODCALLTYPE Release() override { return 1; }
+    HRESULT STDMETHODCALLTYPE Invoke(First first, Second second) override
+    {
+        return function(first, second);
+    }
+};
 bool hasFailed(HRESULT result)
 {
     return result < 0;
@@ -113,16 +147,19 @@ HRESULT onController(HRESULT hr, ICoreWebView2Controller *created)
     if (hasFailed(controller->get_CoreWebView2(view.GetAddressOf())))
         return fail();
     ComPtr<ICoreWebView2_3> local;
-    if (hasFailed(view.As(&local)))
+    IID localId{};
+    if (hasFailed(IIDFromString(L"{A0D6DF20-3B92-416D-AA0C-437A9C727857}", &localId)) ||
+        hasFailed(view->QueryInterface(localId, reinterpret_cast<void **>(local.GetAddressOf()))))
         return fail();
     // Виртуальный адрес разрешается в файлы приложения без сетевого сервера.
     if (hasFailed(local->SetVirtualHostNameToFolderMapping(L"quest.example", gameFolder.c_str(),
                                                            COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_DENY)))
         return fail();
     EventRegistrationToken token{};
-    ComPtr<ICoreWebView2WebMessageReceivedEventHandler> messages =
-        Callback<ICoreWebView2WebMessageReceivedEventHandler>(&onMessage);
-    if (hasFailed(view->add_WebMessageReceived(messages.Get(), &token)))
+    static WebHandler<ICoreWebView2WebMessageReceivedEventHandler, ICoreWebView2 *,
+                      ICoreWebView2WebMessageReceivedEventArgs *>
+        messages(L"{57213f19-00e6-49fa-8e07-898ea01ecbd2}", onMessage);
+    if (hasFailed(view->add_WebMessageReceived(&messages, &token)))
         return fail();
     resize();
     controller->put_IsVisible(TRUE);
@@ -135,9 +172,10 @@ HRESULT onEnvironment(HRESULT hr, ICoreWebView2Environment *environment)
 {
     if (hasFailed(hr) || !environment)
         return fail();
-    ComPtr<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler> callback =
-        Callback<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler>(&onController);
-    if (hasFailed(environment->CreateCoreWebView2Controller(window, callback.Get())))
+    static WebHandler<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler, HRESULT,
+                      ICoreWebView2Controller *>
+        callback(L"{6c4819f3-c9b7-4260-8127-c9f5bde7f68c}", onController);
+    if (hasFailed(environment->CreateCoreWebView2Controller(window, &callback)))
         return fail();
     return S_OK;
 }
@@ -175,7 +213,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show)
     cls.hInstance = instance;
     cls.lpszClassName = L"ArcaneShopWindow";
     cls.lpfnWndProc = procedure;
-    cls.hCursor = LoadCursorA(nullptr, IDC_ARROW);
+    cls.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));
     if (!RegisterClassW(&cls))
         return 1;
     RECT work{};
@@ -200,11 +238,12 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show)
     CoTaskMemFree(data);
     Session currentSession(folder);
     session = &currentSession;
-    ComPtr<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler> callback =
-        Callback<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler>(&onEnvironment);
+    static WebHandler<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler, HRESULT,
+                      ICoreWebView2Environment *>
+        callback(L"{4e8a3389-c9d8-4bd2-b6b5-124fee6cc14d}", onEnvironment);
     if (!fs::exists(gameFolder / L"interface/index.html") ||
         hasFailed(CreateCoreWebView2EnvironmentWithOptions(nullptr, (folder / L"WebView").c_str(),
-                                                           nullptr, callback.Get())))
+                                                           nullptr, &callback)))
         fail();
     MSG msg{};
     while (GetMessageW(&msg, nullptr, 0, 0) > 0)
